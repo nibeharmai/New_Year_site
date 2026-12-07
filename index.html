@@ -160,8 +160,8 @@
   </section>
   </main>
   <script>
-  // После настройки Main Mini App укажите ссылку вида https://t.me/имя_бота?startapp.
-  const miniAppUrl = "";
+  // Постоянная Telegram-ссылка на Mini App: без URL страницы и tgWebAppData.
+  const miniAppUrl = "https://t.me/bcmgimo?startapp";
   const predictions = [
     [
       "По дороге с экзамена ты поймаешь снежинку на варежку.",
@@ -280,11 +280,10 @@
     }, reducedMotion ? 0 : 780);
   });
 
-  const shareUrl = miniAppUrl || (/^https?:$/.test(location.protocol) ? location.href : "https://t.me/bcmgimo");
-  const shareText = miniAppUrl || /^https?:$/.test(location.protocol)
-    ? "Я открыл(а) своё предсказание на 2027 год от Бизнес-клуба МГИМО. Открой своё!"
-    : "Бизнес-клуб МГИМО";
-  share.href = "https://t.me/share/url?" + new URLSearchParams({url:shareUrl,text:shareText});
+  const shareUrl = miniAppUrl;
+  const shareText = "Я открыл(а) своё предсказание на 2027 год от Бизнес-клуба МГИМО. Открой своё!";
+  // encodeURIComponent кодирует пробелы как %20, а не как +.
+  share.href = "https://t.me/share/url?url=" + encodeURIComponent(shareUrl) + "&text=" + encodeURIComponent(shareText);
   </script>
   </body>
   </html>
